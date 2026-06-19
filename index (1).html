@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Login Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#0d0d0d;
+    color:white;
+}
+
+.login-box{
+    width:350px;
+    padding:35px;
+    background:#1a1a1a;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(255,255,255,0.1);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+    background:#2b2b2b;
+    color:white;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    background:#444;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#666;
+}
+
+#message{
+    text-align:center;
+    margin-top:15px;
+    color:red;
+}
+
+#successPage{
+    display:none;
+    text-align:center;
+}
+
+#successPage img{
+    width:250px;
+    max-width:100%;
+    border-radius:10px;
+    margin:15px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <div id="loginForm">
+        <h2>🌑 Login</h2>
+
+        <input type="text" id="username" placeholder="Username">
+
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+
+        <p id="message"></p>
+    </div>
+
+    <div id="successPage">
+        <h2>🔥 Access Granted 🔥</h2>
+        <img src="https://i.ibb.co/5h2m5g1C/kid-goku-g3a9hhicfahikhng.jpg" alt="Kid Goku">
+
+
+        <p>Welcome! Login Successful ✅</p>
+
+        <p style="margin-top:10px;">
+            <strong>Name:</strong> Goku
+        </p>
+    </div>
+
+</div>
+
+<script>
+function login(){
+
+    let password =
+    document.getElementById("password").value;
+
+    if(password === "12345678"){
+
+        document.getElementById("loginForm").style.display = "none";
+
+        document.getElementById("successPage").style.display = "block";
+
+    } else {
+
+        document.getElementById("message").innerHTML =
+        "❌ Wrong Password!";
+    }
+}
+</script>
+
+</body>
+</html>
